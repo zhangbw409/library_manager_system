@@ -38,7 +38,7 @@ INSERT INTO `admin` VALUES ('1', 'admin', '123456', '501455447@qq.com');
 DROP TABLE IF EXISTS `book`;
 CREATE TABLE `book` (
   `book_id` int(11) NOT NULL AUTO_INCREMENT,
-  `book_name` varchar(20) NOT NULL,
+  `book_name` varchar(100) NOT NULL,
   `book_author` varchar(20) DEFAULT NULL,
   `book_publish` varchar(20) DEFAULT NULL,
   `book_category` int(11) DEFAULT NULL,

@@ -63,7 +63,12 @@
                 <h1 style="text-align: left">查询结果</h1>
                 <hr class="layui-bg-blue">
 
-                <table class="layui-table ">
+                <div th:if="${noResult}" style="text-align: center; padding: 50px; color: #999;">
+                    <i class="layui-icon" style="font-size: 50px;">&#xe69c;</i>
+                    <p style="font-size: 16px; margin-top: 10px;">未找到相关书籍，请尝试其他关键词</p>
+                </div>
+
+                <table th:unless="${noResult}" class="layui-table ">
                     <thead>
                     <tr>
                         <th>书籍编号</th>

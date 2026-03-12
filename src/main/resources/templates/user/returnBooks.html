@@ -43,9 +43,36 @@
             <hr class="layui-bg-blue">
         </div>
 
-        <div>
-            <input class=" layui-input-block" placeholder="请输入书籍编号" autocomplete="off" autofocus
-                   id="bookId" type="text" name="bookId">
+        <div class="layui-container" style="margin-top: 20px;">
+            <h4>已借阅书籍列表：</h4>
+            <table class="layui-table" lay-size="sm">
+                <thead>
+                <tr>
+                    <th>书籍ID</th>
+                    <th>书名</th>
+                    <th>作者</th>
+                    <th>借书日期</th>
+                    <th>最晚还书日期</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${borrowedBooksList}">
+                    <td th:text="${book.getBook().getBookId()}"></td>
+                    <td th:text="${book.getBook().getBookName()}"></td>
+                    <td th:text="${book.getBook().getBookAuthor()}"></td>
+                    <td th:text="${book.getDateOfBorrowing()}"></td>
+                    <td th:text="${book.getDateOfReturn()}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(borrowedBooksList)}">
+                    <td colspan="5" style="text-align: center; color: #999;">暂无借阅记录</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 20px; margin-left: 20px;">
+            <input placeholder="请输入书籍编号" autocomplete="off" autofocus
+                   id="bookId" type="text" name="bookId" style="width: 200px;">
 
             <button class="layui-btn layui-bg-blue" id="btn1">确认还书</button>
         </div>

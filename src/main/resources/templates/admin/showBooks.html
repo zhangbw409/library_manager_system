@@ -91,7 +91,7 @@
                         <th>状态</th>
                     </tr>
                     </thead>
-
+                    <tbody>
                     <tr th:each="book:${page.getList()}">
                         <td><label th:text="${book.getBookId()}"></label></td>
                         <td><label th:text="${book.getBookName()}"></label></td>
@@ -99,8 +99,14 @@
                         <td><label th:text="${book.getBookPublish()}"></label></td>
                         <td><label th:text="${book.getIsExist()}"></label></td>
                     </tr>
+                    <tr th:if="${page.getList() == null || page.getList().isEmpty()}">
+                        <td colspan="5" style="text-align: center; color: #999;">
+                            <i class="layui-icon layui-icon-tips"></i> 未找到相关书籍
+                        </td>
+                    </tr>
+                    </tbody>
 
-                    <tr>
+                    <tr th:if="${page.getList() != null && !page.getList().isEmpty()}">
                         <td colspan="5">
                             <div style="margin: auto; width: 160px;">
 

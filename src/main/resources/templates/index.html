@@ -17,12 +17,29 @@
         }
 
         #login_form {
-            width: 400px;
-            height: 400px;
+            width: 420px;
+            min-height: 450px;
             margin: 80px auto;
             padding: 30px;
             background-color: #f2f2f2;
             opacity: 0.9;
+        }
+
+        #verifyCodeImg {
+            height: 38px;
+            cursor: pointer;
+            border-radius: 2px;
+            background-color: #f0f0f0;
+            display: none;
+        }
+
+        #verifyCodeImg.loaded {
+            display: block;
+        }
+
+        .verify-container {
+            display: flex;
+            align-items: center;
         }
 
     </style>
@@ -66,6 +83,15 @@
                 </div>
             </div>
 
+            <div class="layui-form-item">
+                <label class="layui-form-label">验证码:</label>
+                <div class="layui-input-block verify-container">
+                    <input type="text" name="verifyCode" id="verifyCode"
+                           placeholder="请输入验证码" autocomplete="off" class="layui-input" style="width: 120px; display: inline-block;">
+                    <img id="verifyCodeImg" src="" alt="验证码" title="点击刷新">
+                </div>
+            </div>
+
             <div class="layui-form-item layui-col-md4 layui-col-md-offset4">
                 <button id="sub_btn" class="layui-btn layui-btn-normal">登录</button>
             </div>
@@ -88,35 +114,67 @@
 
         $(function () {
             let flag = [[${session.flag}]];
-            if (flag) {
+            if (flag == 1) {
                 layer.msg("用户名或密码错误", {
                     icon: 2,
-                    time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                    time: 2000
+                });
+            } else if (flag == 2) {
+                layer.msg("验证码错误", {
+                    icon: 2,
+                    time: 2000
                 });
             }
+
+            loadVerifyCode();
+        });
+
+        $("#verifyCodeImg").click(function () {
+            loadVerifyCode();
         });
     });
 
+    function loadVerifyCode() {
+        $.ajax({
+            type: "get",
+            url: "/getVerifyCode",
+            dataType: "json",
+            success: function (data) {
+                let img = $("#verifyCodeImg");
+                img.hide();
+                img.attr("src", data.image);
+                img.on('load', function() {
+                    img.show();
+                });
+            },
+            error: function () {
+                console.log("验证码加载失败");
+            }
+        });
+    }
 
     $("#sub_btn").click(function () {
         let username = $("#username").val();
         let user_judge = check(username);
 
-        // 首先判断用户名是否为空 
         if (user_judge) {
             let password = $("#password").val();
             let pwd_judge = check(password);
 
-            // 用户名不为空  , 判断密码是否为空
             if (pwd_judge) {
+                let verifyCode = $("#verifyCode").val();
+                let verify_judge = check(verifyCode);
+
+                if (!verify_judge) {
+                    layer.alert("验证码不能为空", {icon: 5});
+                    return false;
+                }
+
                 let role_id = $('input[name="role"]:checked').val();
 
-                // 如果role_id ==1 ,则是普通用户 , 直接提交表单
                 if (role_id == 1) {
                     $("#my_form").submit();
                 } else {
-
-                    //如果是管理员 , 则将action 进行更改 
                     $("#my_form").attr("action", "/adminLogin")
                     $("#my_form").submit();
                 }
@@ -126,13 +184,11 @@
                 return false;
             }
         } else {
-
             layer.alert("用户名不能为空", {icon: 5});
             return false;
         }
     });
 
-    // 校验表单中用户名 与 密码是否输入,  如果有值 -> 返回 true , 如果未输入 返回 false;
     function check(val) {
         val = val.toString().trim();
         return !(val == '');

@@ -37,17 +37,51 @@
 
     <div class="layui-body layui-container">
 
-        <div class="layui-container layui-col-md6 ">
-            <hr class="layui-bg-blue">
-            <h3 style="text-align: center; font-size: xx-large"> 用 户 还 书 </h3>
-            <hr class="layui-bg-blue">
-        </div>
+        <div class="layui-row">
+            <div class="layui-col-md5">
+                <div class="layui-container">
+                    <hr class="layui-bg-blue">
+                    <h3 style="text-align: center; font-size: xx-large"> 用 户 还 书 </h3>
+                    <hr class="layui-bg-blue">
+                </div>
 
-        <div>
-            <input class=" layui-input-block" placeholder="请输入书籍编号" autocomplete="off" autofocus
-                   id="bookId" type="text" name="bookId">
+                <div style="margin: 20px;">
+                    <input class="layui-input" placeholder="请输入书籍编号" autocomplete="off" autofocus
+                           id="bookId" type="text" name="bookId" style="margin-bottom: 10px;">
 
-            <button class="layui-btn layui-bg-blue" id="btn1">确认还书</button>
+                    <button class="layui-btn layui-bg-blue" id="btn1">确认还书</button>
+                </div>
+            </div>
+
+            <div class="layui-col-md6 layui-col-md-offset1">
+                <hr class="layui-bg-blue">
+                <h3 style="text-align: center; font-size: xx-large"> 已 借 阅 书 籍 </h3>
+                <hr class="layui-bg-blue">
+
+                <table class="layui-table">
+                    <thead>
+                    <tr>
+                        <th>书籍编号</th>
+                        <th>书名</th>
+                        <th>作者</th>
+                        <th>借阅日期</th>
+                        <th>应还日期</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="record:${borrowingBooksList}">
+                        <td th:text="${record.getBook().getBookId()}"></td>
+                        <td th:text="${record.getBook().getBookName()}"></td>
+                        <td th:text="${record.getBook().getBookAuthor()}"></td>
+                        <td th:text="${record.getDateOfBorrowing()}"></td>
+                        <td th:text="${record.getDateOfReturn()}"></td>
+                    </tr>
+                    <tr th:if="${borrowingBooksList == null || borrowingBooksList.isEmpty()}">
+                        <td colspan="5" style="text-align: center;">暂无借阅记录</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
     </div>

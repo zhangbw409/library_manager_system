@@ -73,7 +73,7 @@
                         <th>状态</th>
                     </tr>
                     </thead>
-
+                    <tbody>
                     <tr th:each="book:${bookList}">
                         <td><label th:text="${book.getBookId()}"></label></td>
                         <td><label th:text="${book.getBookName()}"></label></td>
@@ -81,6 +81,12 @@
                         <td><label th:text="${book.getBookPublish()}"></label></td>
                         <td><label th:text="${book.getIsExist()}"></label></td>
                     </tr>
+                    <tr th:if="${bookList == null || bookList.isEmpty()}">
+                        <td colspan="5" style="text-align: center; color: #999;">
+                            <i class="layui-icon layui-icon-tips"></i> 未找到相关书籍，请检查输入信息
+                        </td>
+                    </tr>
+                    </tbody>
                 </table>
             </div>
         </div>

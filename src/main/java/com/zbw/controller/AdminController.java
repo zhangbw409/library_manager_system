@@ -54,16 +54,24 @@ public class AdminController {
      * @return
      */
     @PostMapping("/adminLogin")
-    public String adminLogin(@Param("userName") String userName, @Param("password") String password, HttpServletRequest request) {
+    public String adminLogin(@Param("userName") String userName,
+                             @Param("password") String password,
+                             @Param("verifyCode") String verifyCode,
+                             HttpServletRequest request) {
+
+        String sessionVerifyCode = (String) request.getSession().getAttribute("verifyCode");
+        if (sessionVerifyCode == null || !sessionVerifyCode.equalsIgnoreCase(verifyCode)) {
+            request.getSession().setAttribute("flag", 2);
+            return "index";
+        }
+
         Admin admin = adminService.adminLogin(userName, password);
 
         if (admin == null) {
-            // flag 为 1 表示 登录失败 
             request.getSession().setAttribute("flag", 1);
             return "index";
         }
 
-        // flag = 0 表示用户名密码校验成功
         request.getSession().setAttribute("flag", 0);
         request.getSession().setAttribute("admin", admin);
         return "admin/index";

@@ -18,11 +18,16 @@
 
         #login_form {
             width: 400px;
-            height: 400px;
+            height: 450px;
             margin: 80px auto;
             padding: 30px;
             background-color: #f2f2f2;
             opacity: 0.9;
+        }
+
+        #captchaImg {
+            border: 1px solid #e6e6e6;
+            border-radius: 2px;
         }
 
     </style>
@@ -66,6 +71,19 @@
                 </div>
             </div>
 
+            <div class="layui-form-item">
+                <label class="layui-form-label">验证码:</label>
+                <div class="layui-input-block">
+                    <input type="text" name="captcha" id="captcha"
+                           placeholder="请输入验证码" autocomplete="off"
+                           style="width: 180px; display: inline-block; vertical-align: middle;"
+                           class="layui-input">
+                    <img src="/getCaptcha" id="captchaImg"
+                         style="cursor:pointer; height: 38px; vertical-align: middle; margin-left: 5px;"
+                         title="点击刷新验证码" onclick="refreshCaptcha()">
+                </div>
+            </div>
+
             <div class="layui-form-item layui-col-md4 layui-col-md-offset4">
                 <button id="sub_btn" class="layui-btn layui-btn-normal">登录</button>
             </div>
@@ -88,8 +106,13 @@
 
         $(function () {
             let flag = [[${session.flag}]];
-            if (flag) {
+            if (flag == 1) {
                 layer.msg("用户名或密码错误", {
+                    icon: 2,
+                    time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                });
+            } else if (flag == 2) {
+                layer.msg("验证码错误", {
                     icon: 2,
                     time: 2000 //2秒关闭（如果不配置，默认是3秒）
                 });
@@ -131,6 +154,10 @@
             return false;
         }
     });
+
+    function refreshCaptcha() {
+        $("#captchaImg").attr("src", "/getCaptcha?" + Math.random());
+    }
 
     // 校验表单中用户名 与 密码是否输入,  如果有值 -> 返回 true , 如果未输入 返回 false;
     function check(val) {

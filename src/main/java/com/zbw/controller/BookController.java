@@ -64,10 +64,15 @@ public class BookController {
      */
     @RequestMapping("/findBookByBookPartInfo")
     public String findBooksResultPage(@RequestParam("bookPartInfo") String bookPartInfo, Model model) {
-        
+
         List<BookVo> bookVos = bookService.selectBooksByBookPartInfo(bookPartInfo);
 
         model.addAttribute("bookList", bookVos);
+        if (bookVos == null || bookVos.size() == 0) {
+            model.addAttribute("noResult", true);
+        } else {
+            model.addAttribute("noResult", false);
+        }
         return "user/findBook";
     }
 

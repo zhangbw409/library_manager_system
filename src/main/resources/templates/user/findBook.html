@@ -63,7 +63,7 @@
                 <h1 style="text-align: left">查询结果</h1>
                 <hr class="layui-bg-blue">
 
-                <table class="layui-table ">
+                <table class="layui-table " th:if="${!noResult}">
                     <thead>
                     <tr>
                         <th>书籍编号</th>
@@ -82,6 +82,11 @@
                         <td><label th:text="${book.getIsExist()}"></label></td>
                     </tr>
                 </table>
+
+                <div th:if="${noResult}" style="text-align: center; color: #FF5722; font-size: 18px; padding: 20px;">
+                    <i class="layui-icon layui-icon-face-cry" style="font-size: 30px;"></i>
+                    <br>抱歉，没有找到相关书籍！
+                </div>
             </div>
         </div>
 

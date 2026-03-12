@@ -54,7 +54,14 @@ public class AdminController {
      * @return
      */
     @PostMapping("/adminLogin")
-    public String adminLogin(@Param("userName") String userName, @Param("password") String password, HttpServletRequest request) {
+    public String adminLogin(@Param("userName") String userName, @Param("password") String password,
+                             @Param("captcha") String captcha, HttpServletRequest request) {
+        String sessionCaptcha = (String) request.getSession().getAttribute("captcha");
+        if (captcha == null || sessionCaptcha == null || !captcha.toLowerCase().equals(sessionCaptcha)) {
+            request.getSession().setAttribute("flag", 2);
+            return "index";
+        }
+
         Admin admin = adminService.adminLogin(userName, password);
 
         if (admin == null) {

@@ -40,9 +40,16 @@ public class UserController {
      */
     @PostMapping("/userLogin")
     public String userLogin(@Param("userName") String userName,
-                            @Param("password") String password, HttpServletRequest request) {
+                            @Param("password") String password,
+                            @Param("captcha") String captcha, HttpServletRequest request) {
+        String sessionCaptcha = (String) request.getSession().getAttribute("captcha");
+        if (captcha == null || sessionCaptcha == null || !captcha.toLowerCase().equals(sessionCaptcha)) {
+            request.getSession().setAttribute("flag", 2);
+            return "index";
+        }
+
         User user = userService.userLogin(userName, password);
-        
+
         if (null != user) {
             // flag = 0 表示用户名密码校验成功  【用于前端校验】
             request.getSession().setAttribute("flag", 0);
@@ -105,7 +112,9 @@ public class UserController {
      * 返回还书页面
      */
     @RequestMapping("/userReturnBooksPage")
-    public String userReturnBooksPage() {
+    public String userReturnBooksPage(Model model, HttpServletRequest request) {
+        ArrayList<BorrowingBooksVo> borrowingBooksList = borrowingBooksRecordService.selectAllBorrowRecord(request);
+        model.addAttribute("borrowingBooksList", borrowingBooksList);
         return "user/returnBooks";
     }
 
@@ -200,7 +209,8 @@ public class UserController {
      * 返回用户索书页面
      */
     @RequestMapping("/findBookPage")
-    public String findBookPage() {
+    public String findBookPage(Model model) {
+        model.addAttribute("noResult", false);
         return "user/findBook";
     }
 
